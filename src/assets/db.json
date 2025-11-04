@@ -1,0 +1,28 @@
+{
+    "members":[
+        {
+            "id": "1",
+            "cin": "12345678",
+            "name": "Ahmed",
+            "type": "Student",
+            "cv":"lien",
+            "createDate": "11/4/2025"
+        },
+        {
+            "id": "2",
+            "cin": "98765432",
+            "name": "Slim",
+            "type": "Teacher",
+            "cv":"lien",
+            "createDate": "11/4/2025"
+        },
+        {
+            "id": "1",
+            "cin": "32145678",
+            "name": "Firas",
+            "type": "Student",
+            "cv":"lien",
+            "createDate": "11/5/2025"
+        }
+    ]
+}

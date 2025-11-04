@@ -1,0 +1,21 @@
+
+    <table border="1px">
+        <tr>
+            <td>ID</td>
+            <td>CIN</td>
+            <td>Name</td>
+            <td>Type</td>
+            <td>CV</td>
+            <td>Created At</td>
+        </tr>
+        <tr *ngFor = "let element of dataSource"> 
+            <td>{{element.id}}</td>
+            <td>{{element.cin}}</td>
+            <td>{{element.name}}</td>
+            <td>{{element.type}}</td>
+            <td>{{element.cv}}</td>
+            <td>{{element.createDate}}</td>
+        </tr>
+        
+    </table>
+
