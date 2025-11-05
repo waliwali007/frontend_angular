@@ -1,7 +1,24 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { MembreFormComponent } from './membre-form/membre-form.component';
+import { MembreComponent } from './membre/membre.component';
+// l'ordre intervient il faut que ** soit en bas
+const routes: Routes = [
+  {
+    path: 'create', 
+    pathMatch:'full',
+    component: MembreFormComponent
+  },
 
-const routes: Routes = [];
+  {
+    path: '', 
+    component: MembreComponent
+  },
+  {
+    path: '**',
+    component: MembreComponent
+  }
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
