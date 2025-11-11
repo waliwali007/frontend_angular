@@ -1,1 +1,23 @@
-<p>membre-form works!</p>
+<form [formGroup] = "form" (ngSubmit)= "sub()">
+    <mat-form-field appearance="fill">
+        <input matInput placeholder="Cin" formControlName="cin">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+        <input matInput placeholder="Name" formControlName="name">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+        <input matInput placeholder="Type" formControlName="type">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+        <input matInput placeholder="CV" formControlName="cv">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+        <input matInput placeholder="Created Date" formControlName="createdDate">
+    </mat-form-field>
+
+    <button type="submit">Add</button>
+</form>
