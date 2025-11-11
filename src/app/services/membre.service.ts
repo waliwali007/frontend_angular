@@ -18,4 +18,7 @@ export class MembreService {
   AddMembre(membre: Membre): Observable<void>{ //observable<notification>
     return this.httpClient.post<void> ('http://localhost:3000/members', membre)
   }
+  deleteMembre(id: String): Observable<void>{ //observable<notification>
+    return this.httpClient.delete<void> (`http://localhost:3000/members/${id}`)
+  }
 }

@@ -1,60 +1,12 @@
 {
   "members": [
     {
-      "id": "1",
-      "cin": "12345678",
-      "name": "Ahmed",
-      "type": "Student",
-      "cv": "lien",
-      "createdDate": "11/4/2025"
-    },
-    {
-      "id": "2",
-      "cin": "98765432",
-      "name": "Slim",
-      "type": "Teacher",
-      "cv": "lien",
-      "createdDate": "11/4/2025"
-    },
-    {
-      "id": "3",
-      "cin": "32145678",
-      "name": "Firas",
-      "type": "Student",
-      "cv": "lien",
-      "createdDate": "11/5/2025"
-    },
-    {
-      "id": "ed68",
-      "cin": "1116968",
-      "name": "Stoufa Kchaou",
-      "type": "Directeur",
-      "cv": "5 pages",
-      "createdDate": "31/20/2999"
-    },
-    {
       "id": "470a",
       "cin": "12365478",
       "name": "Oussema ellouze",
       "type": "3ases",
       "cv": "la youjad",
       "createdDate": "1/1/2999"
-    },
-    {
-      "id": "2ca1",
-      "cin": "98745632",
-      "name": "Ibrahim mgachech",
-      "type": "Etudiant",
-      "cv": "99 pages",
-      "createdDate": "2/2/2999"
-    },
-    {
-      "id": "3a3f",
-      "cin": "1",
-      "name": "1",
-      "type": "1",
-      "cv": "1",
-      "createdDate": "1"
     }
   ]
 }

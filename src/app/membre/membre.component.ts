@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ɵɵqueryRefresh } from '@angular/core';
 import { MembreService } from '../services/membre.service';
 
 
@@ -17,6 +17,15 @@ export class MembreComponent implements OnInit {
   ngOnInit(){
     this.MS.GetAllMembres().subscribe((res)=>{
       this.dataSource=res
+    })
+  }
+
+  delete(id:String){
+    this.MS.deleteMembre(id).subscribe(() => {
+      //lazemni naamel refresh donc n3ayto l get
+      this.MS.GetAllMembres().subscribe((res)=>{
+      this.dataSource=res
+    })
     })
   }
 }
