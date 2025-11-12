@@ -14,13 +14,19 @@ import { MembreFormComponent } from './membre-form/membre-form.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
 import {MatDialogModule} from '@angular/material/dialog';
+import { TemplateComponent } from './template/template.component';
+import {MatSidenavModule} from '@angular/material/sidenav';
+import {MatToolbarModule} from '@angular/material/toolbar';
+import {MatListModule} from '@angular/material/list';
+import {MatMenuModule} from '@angular/material/menu';
 
 @NgModule({
   declarations: [
     AppComponent,
     MembreComponent,
     MembreFormComponent,
-    ConfirmDialogComponent
+    ConfirmDialogComponent,
+    TemplateComponent
   ],
   imports: [
     BrowserModule,
@@ -33,7 +39,11 @@ import {MatDialogModule} from '@angular/material/dialog';
     MatInputModule,
     FormsModule,
     ReactiveFormsModule, //necessaire pour les forms
-    MatDialogModule
+    MatDialogModule,
+    MatSidenavModule,
+    MatToolbarModule,
+    MatListModule,
+    MatMenuModule
   ],
   providers: [],
   bootstrap: [AppComponent]
