@@ -12,12 +12,15 @@ import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import { MembreFormComponent } from './membre-form/membre-form.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
+import {MatDialogModule} from '@angular/material/dialog';
 
 @NgModule({
   declarations: [
     AppComponent,
     MembreComponent,
-    MembreFormComponent
+    MembreFormComponent,
+    ConfirmDialogComponent
   ],
   imports: [
     BrowserModule,
@@ -29,7 +32,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     MatFormFieldModule,
     MatInputModule,
     FormsModule,
-    ReactiveFormsModule //necessaire pour les forms
+    ReactiveFormsModule, //necessaire pour les forms
+    MatDialogModule
   ],
   providers: [],
   bootstrap: [AppComponent]
