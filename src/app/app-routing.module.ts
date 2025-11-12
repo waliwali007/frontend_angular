@@ -15,9 +15,15 @@ const routes: Routes = [
     component: MembreComponent
   },
   {
+    path: ':id', // contenu dynamique bin les page front , men api rest n7ot $
+    component: MembreFormComponent
+  },
+  {
     path: '**',
     component: MembreComponent
   }
+
+  
 ];
 
 @NgModule({

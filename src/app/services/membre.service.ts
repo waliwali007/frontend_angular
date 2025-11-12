@@ -21,4 +21,11 @@ export class MembreService {
   deleteMembre(id: String): Observable<void>{ //observable<notification>
     return this.httpClient.delete<void> (`http://localhost:3000/members/${id}`)
   }
+  getMembreById(id: String): Observable<Membre>{ //observable<notification>
+    return this.httpClient.get<Membre> (`http://localhost:3000/members/${id}`)
+  }
+  updateMembre(id: String, membre: Membre): Observable<void>{ //observable<notification>
+    return this.httpClient.put<void> (`http://localhost:3000/members/${id}`, membre)
+  }
+
 }
