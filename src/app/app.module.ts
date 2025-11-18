@@ -19,6 +19,10 @@ import {MatSidenavModule} from '@angular/material/sidenav';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import {MatListModule} from '@angular/material/list';
 import {MatMenuModule} from '@angular/material/menu';
+import { LoginComponent } from './login/login.component';
+import {AngularFireModule} from '@angular/fire/compat';
+import {AngularFireAuthModule} from '@angular/fire/compat/auth';
+import { firebaseConfig } from './environment';
 
 @NgModule({
   declarations: [
@@ -26,7 +30,8 @@ import {MatMenuModule} from '@angular/material/menu';
     MembreComponent,
     MembreFormComponent,
     ConfirmDialogComponent,
-    TemplateComponent
+    TemplateComponent,
+    LoginComponent
   ],
   imports: [
     BrowserModule,
@@ -43,7 +48,10 @@ import {MatMenuModule} from '@angular/material/menu';
     MatSidenavModule,
     MatToolbarModule,
     MatListModule,
-    MatMenuModule
+    MatMenuModule,
+    AngularFireModule.initializeApp(firebaseConfig),
+    AngularFireAuthModule
+    
   ],
   providers: [],
   bootstrap: [AppComponent]

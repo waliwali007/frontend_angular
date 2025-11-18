@@ -2,8 +2,15 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MembreFormComponent } from './membre-form/membre-form.component';
 import { MembreComponent } from './membre/membre.component';
+import { LoginComponent } from './login/login.component';
 // l'ordre intervient il faut que ** soit en bas
 const routes: Routes = [
+
+  {
+    path: '', 
+    component: LoginComponent
+  },
+  
   {
     path: 'create', 
     pathMatch:'full',
@@ -11,7 +18,7 @@ const routes: Routes = [
   },
 
   {
-    path: '', 
+    path: 'membres', 
     component: MembreComponent
   },
   {
@@ -20,7 +27,7 @@ const routes: Routes = [
   },
   {
     path: '**',
-    component: MembreComponent
+    component: LoginComponent
   }
 
   
