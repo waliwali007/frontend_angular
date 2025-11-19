@@ -8,5 +8,21 @@
       "createdDate": "5/5/2025",
       "id": "800f"
     }
+  ],
+
+  "evenements": [
+    {
+      "titre": "Enis Robot",
+      "dateDebut": "23/11/2025",
+      "dateFin": "25/11/2025",
+      "lieu": "Sfax"
+    },
+
+    {
+      "titre": "Enit Robot",
+      "dateDebut": "30/11/2025",
+      "dateFin": "1/12/2025",
+      "lieu": "Tunis"
+    }
   ]
 }

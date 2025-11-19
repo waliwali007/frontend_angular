@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { MembreService } from '../services/membre.service';
+import { MembreService } from '../../services/membre.service';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({

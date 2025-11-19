@@ -3,6 +3,10 @@ import { RouterModule, Routes } from '@angular/router';
 import { MembreFormComponent } from './membre-form/membre-form.component';
 import { MembreComponent } from './membre/membre.component';
 import { LoginComponent } from './login/login.component';
+import { EvenementComponent } from './evenement/evenement.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { OutilComponent } from './outil/outil.component';
+import { ArticleComponent } from './article/article.component';
 // l'ordre intervient il faut que ** soit en bas
 const routes: Routes = [
 
@@ -18,8 +22,24 @@ const routes: Routes = [
   },
 
   {
-    path: 'membres', 
+    path: 'member', 
     component: MembreComponent
+  },
+  {
+    path: 'events', 
+    component: EvenementComponent
+  },
+  {
+    path: 'dashboard', 
+    component: DashboardComponent
+  },
+  {
+    path: 'tools', 
+    component: OutilComponent
+  },
+  {
+    path: 'articles', 
+    component: ArticleComponent
   },
   {
     path: ':id', // contenu dynamique bin les page front , men api rest n7ot $

@@ -1,0 +1,16 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Evenement } from 'src/models/Evenement';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class EvenementService {
+
+  constructor(private httpClient:HttpClient) { }
+
+  GetAllEvents(): Observable<Evenement[]>{ //observable<notification>
+    return this.httpClient.get<Evenement[]> ('http://localhost:3000/evenements')
+  }
+}

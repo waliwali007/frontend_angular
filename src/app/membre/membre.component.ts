@@ -1,5 +1,5 @@
 import { Component, OnInit, ɵɵqueryRefresh } from '@angular/core';
-import { MembreService } from '../services/membre.service';
+import { MembreService } from '../../services/membre.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 

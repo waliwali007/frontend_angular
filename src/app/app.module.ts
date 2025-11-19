@@ -23,6 +23,12 @@ import { LoginComponent } from './login/login.component';
 import {AngularFireModule} from '@angular/fire/compat';
 import {AngularFireAuthModule} from '@angular/fire/compat/auth';
 import { firebaseConfig } from './environment';
+import { EvenementComponent } from './evenement/evenement.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { OutilComponent } from './outil/outil.component';
+import { ArticleComponent } from './article/article.component';
+import {MatPaginatorModule} from '@angular/material/paginator';
+import {MatSortModule} from '@angular/material/sort';
 
 @NgModule({
   declarations: [
@@ -31,7 +37,11 @@ import { firebaseConfig } from './environment';
     MembreFormComponent,
     ConfirmDialogComponent,
     TemplateComponent,
-    LoginComponent
+    LoginComponent,
+    EvenementComponent,
+    DashboardComponent,
+    OutilComponent,
+    ArticleComponent
   ],
   imports: [
     BrowserModule,
@@ -50,8 +60,9 @@ import { firebaseConfig } from './environment';
     MatListModule,
     MatMenuModule,
     AngularFireModule.initializeApp(firebaseConfig),
-    AngularFireAuthModule
-    
+    AngularFireAuthModule,
+    MatSortModule,
+    MatPaginatorModule
   ],
   providers: [],
   bootstrap: [AppComponent]
