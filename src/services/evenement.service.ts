@@ -13,4 +13,8 @@ export class EvenementService {
   GetAllEvents(): Observable<Evenement[]>{ //observable<notification>
     return this.httpClient.get<Evenement[]> ('http://localhost:3000/evenements')
   }
+
+  saveEvenement(evenement: Evenement): Observable<void>{ //observable<notification>
+    return this.httpClient.post<void> ('http://localhost:3000/evenements',evenement)
+  }
 }

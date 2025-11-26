@@ -29,6 +29,10 @@ import { OutilComponent } from './outil/outil.component';
 import { ArticleComponent } from './article/article.component';
 import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatSortModule} from '@angular/material/sort';
+import { ModalevtComponent } from './modalevt/modalevt.component';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import {MatNativeDateModule} from '@angular/material/core';
+
 
 @NgModule({
   declarations: [
@@ -41,7 +45,8 @@ import {MatSortModule} from '@angular/material/sort';
     EvenementComponent,
     DashboardComponent,
     OutilComponent,
-    ArticleComponent
+    ArticleComponent,
+    ModalevtComponent
   ],
   imports: [
     BrowserModule,
@@ -62,7 +67,9 @@ import {MatSortModule} from '@angular/material/sort';
     AngularFireModule.initializeApp(firebaseConfig),
     AngularFireAuthModule,
     MatSortModule,
-    MatPaginatorModule
+    MatPaginatorModule,
+    MatDatepickerModule,
+    MatNativeDateModule
   ],
   providers: [],
   bootstrap: [AppComponent]

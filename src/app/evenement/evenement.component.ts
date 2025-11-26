@@ -1,9 +1,11 @@
 import { AfterViewInit, Component, ViewChild } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { Evenement } from 'src/models/Evenement';
 import { EvenementService } from 'src/services/evenement.service';
+import { ModalevtComponent } from '../modalevt/modalevt.component';
 
 @Component({
   selector: 'app-evenement',
@@ -11,13 +13,13 @@ import { EvenementService } from 'src/services/evenement.service';
   styleUrls: ['./evenement.component.css']
 })
 export class EvenementComponent implements AfterViewInit{
-  displayedColumns: String[] = ['ID', 'Type', 'DateDebut', 'DateFin', 'Lieu'];
+  displayedColumns: String[] = ['ID', 'Titre', 'DateDebut', 'DateFin', 'Lieu'];
   dataSource!: MatTableDataSource<Evenement>;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator; //! pour initialiser
   @ViewChild(MatSort) sort!: MatSort; // decorateur 
 
-  constructor(private es:EvenementService){ //hna 7atina fl constructeur wl far9 binha w bin ngoninit enno ngoninit asra3 f load
+  constructor(private es:EvenementService, private dialog:MatDialog){ //hna 7atina fl constructeur wl far9 binha w bin ngoninit enno ngoninit asra3 f load
     this.es.GetAllEvents().subscribe((data)=>{
       this.dataSource = new MatTableDataSource(data);
     })
@@ -33,5 +35,19 @@ export class EvenementComponent implements AfterViewInit{
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }
+  }
+
+  open(){
+    // lancer la boite 
+    let dialogREF = this.dialog.open(ModalevtComponent)
+    dialogREF.afterClosed().subscribe((EvtRecupere)=>{
+      if(EvtRecupere){
+        this.es.saveEvenement(EvtRecupere).subscribe(()=>{
+          this.es.GetAllEvents().subscribe((data)=>{
+            this.dataSource = new MatTableDataSource(data);
+          })
+        })
+      }
+    })
   }
 }
