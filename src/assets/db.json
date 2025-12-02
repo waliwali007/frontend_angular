@@ -44,6 +44,13 @@
       "dateDebut": "2025-11-26T23:00:00.000Z",
       "dateFin": "2025-11-28T23:00:00.000Z",
       "lieu": "hhh"
+    },
+    {
+      "titre": "FINAL",
+      "dateDebut": "2025-12-23T23:00:00.000Z",
+      "dateFin": "2025-12-24T23:00:00.000Z",
+      "lieu": "Budapest",
+      "id": "c4eb"
     }
   ]
 }

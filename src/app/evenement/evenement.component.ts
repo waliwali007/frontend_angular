@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, ViewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
@@ -13,7 +13,7 @@ import { ModalevtComponent } from '../modalevt/modalevt.component';
   styleUrls: ['./evenement.component.css']
 })
 export class EvenementComponent implements AfterViewInit{
-  displayedColumns: String[] = ['ID', 'Titre', 'DateDebut', 'DateFin', 'Lieu'];
+  displayedColumns: String[] = ['ID', 'Titre', 'DateDebut', 'DateFin', 'Lieu', 'Actions'];
   dataSource!: MatTableDataSource<Evenement>;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator; //! pour initialiser
@@ -43,6 +43,22 @@ export class EvenementComponent implements AfterViewInit{
     dialogREF.afterClosed().subscribe((EvtRecupere)=>{
       if(EvtRecupere){
         this.es.saveEvenement(EvtRecupere).subscribe(()=>{
+          this.es.GetAllEvents().subscribe((data)=>{
+            this.dataSource = new MatTableDataSource(data);
+          })
+        })
+      }
+    })
+  }
+  openEdit(id:string){
+    //pour passer l'id comme parametre car on va injecter des valeur dans matdialog
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.data = id;
+    // lancer la boite 
+    let dialogREF = this.dialog.open(ModalevtComponent, dialogConfig)
+    dialogREF.afterClosed().subscribe((resForm)=>{
+      if(resForm){
+        this.es.updateEvenement(id, resForm).subscribe(()=>{
           this.es.GetAllEvents().subscribe((data)=>{
             this.dataSource = new MatTableDataSource(data);
           })
