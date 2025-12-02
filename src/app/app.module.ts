@@ -32,6 +32,8 @@ import {MatSortModule} from '@angular/material/sort';
 import { ModalevtComponent } from './modalevt/modalevt.component';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatNativeDateModule} from '@angular/material/core';
+import { NgChartsModule } from 'ng2-charts';
+import {MatCardModule} from '@angular/material/card';
 
 
 @NgModule({
@@ -69,7 +71,9 @@ import {MatNativeDateModule} from '@angular/material/core';
     MatSortModule,
     MatPaginatorModule,
     MatDatepickerModule,
-    MatNativeDateModule
+    MatNativeDateModule,
+    NgChartsModule,
+    MatCardModule
   ],
   providers: [],
   bootstrap: [AppComponent]

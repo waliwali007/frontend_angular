@@ -1,0 +1,24 @@
+.cards-container {
+  display: flex;
+  gap: 20px; /* espace entre les cards */
+  justify-content: center; /* centrer horizontalement */
+  margin-top: 20px;
+}
+
+mat-card {
+  width: 200px;
+  text-align: center;
+}
+
+.charts-container {
+  display: flex;
+  gap: 30px;     /* espace entre les charts */
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.chart-wrapper {
+  width: 400px;  /* taille du chart */
+  height: 400px;
+}

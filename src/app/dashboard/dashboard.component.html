@@ -1,1 +1,41 @@
-<p>dashboard works!</p>
+<div class="cards-container">
+  <mat-card>
+      <mat-card-title>Membres</mat-card-title>
+      <mat-card-content>{{Nb_Membres}}</mat-card-content>
+  </mat-card>
+
+  <mat-card>
+      <mat-card-title>Evenements</mat-card-title>
+      <mat-card-content>{{Nb_Evenements}}</mat-card-content>
+  </mat-card>
+
+  <mat-card>
+      <mat-card-title>Outils</mat-card-title>
+      <mat-card-content>{{Nb_Outils}}</mat-card-content>
+  </mat-card>
+
+  <mat-card>
+      <mat-card-title>Publications</mat-card-title>
+      <mat-card-content>{{Nb_Publications}}</mat-card-content>
+  </mat-card>
+</div>
+
+<div class="charts-container">
+  <div class="chart-wrapper">
+    <canvas baseChart
+            [type]="'line'"
+            [datasets]="chartData"
+            [labels]="chartLabels"
+            [options]="chartOptions">
+    </canvas>
+  </div>
+
+  <div class="chart-wrapper">
+    <canvas baseChart
+            [type]="'pie'"
+            [datasets]="chartData"
+            [labels]="chartLabels"
+            [options]="chartOptions">
+    </canvas>
+  </div>
+</div>
