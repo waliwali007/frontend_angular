@@ -13,5 +13,5 @@ export interface Membre{ //k n7ot classe lazemni nzid constructeur
     etablissement: String,
     diplome: String,
     dateInscription: Date,
-    
+    encadrant?: any,
 }

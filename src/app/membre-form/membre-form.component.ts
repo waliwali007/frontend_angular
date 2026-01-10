@@ -81,24 +81,24 @@ export class MembreFormComponent implements OnInit{
     if(idCourant){
       if(type === 'etd'){
         this.MS.updateEtudiant(idCourant, membreData).subscribe(()=>{
-          this.router.navigate([''])
+          this.router.navigate(['member'])
         })
       }
       else if(type === 'enc'){
         this.MS.updateEnseignant(idCourant, membreData).subscribe(()=>{
-          this.router.navigate([''])
+          this.router.navigate(['member'])
         })
       }
     }
     else{
       if(type === 'etd'){
         this.MS.AddEtudiant(membreData).subscribe(()=>{
-          this.router.navigate([''])
+          this.router.navigate(['member'])
         })
       }
       else if(type === 'enc'){
         this.MS.AddEnseignant(membreData).subscribe(()=>{
-          this.router.navigate([''])
+          this.router.navigate(['member'])
         })
       }
     }

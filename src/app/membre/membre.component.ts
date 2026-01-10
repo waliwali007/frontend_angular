@@ -12,13 +12,32 @@ import { Membre } from 'src/models/Membre';
 })
 export class MembreComponent implements OnInit {
   dataSource: any[] = [];
+  filteredData: any[] = [];
   displayedColumns: string[] = ['ID', 'CIN', 'Nom', 'Prenom', 'Email', 'DateNaissance', 'Type', 'ChampsSpecifiques', 'Photo', 'CV', 'Actions'];
   
+  searchNom: string = '';
+  searchEmail: string = '';
+  searchCin: string = '';
+  filterType: string = '';
+
   constructor(private MS: MembreService, private dialog:MatDialog) {}
   
  ngOnInit() {
     this.MS.getAllMembres().subscribe((data) => {
       this.dataSource = data;
+      this.filteredData = [...data];
+
+    });
+  }
+
+  applyFilters() {
+    this.filteredData = this.dataSource.filter(membre => {
+      const matchNom = this.searchNom ? membre.nom.toLowerCase().includes(this.searchNom.toLowerCase()) : true;
+      const matchEmail = this.searchEmail ? membre.email.toLowerCase().includes(this.searchEmail.toLowerCase()) : true;
+      const matchCin = this.searchCin ? membre.cin.includes(this.searchCin) : true;
+      const matchType = this.filterType ? membre.type === this.filterType : true;
+      
+      return matchNom && matchEmail && matchCin && matchType;
     });
   }
   

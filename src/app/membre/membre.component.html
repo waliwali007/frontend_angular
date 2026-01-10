@@ -1,28 +1,18 @@
-<!-- 
-    <table border="1px">
-        <tr>
-            <td>ID</td>
-            <td>CIN</td>
-            <td>Name</td>
-            <td>Type</td>
-            <td>CV</td>
-            <td>Created At</td>
-        </tr>
-        <tr *ngFor = "let element of dataSource"> 
-            <td>{{element.id}}</td>
-            <td>{{element.cin}}</td>
-            <td>{{element.name}}</td>
-            <td>{{element.type}}</td>
-            <td>{{element.cv}}</td>
-            <td>{{element.createDate}}</td>
-        </tr>
-        
-    </table>
- -->
-<!-- linge he4i bch thezni ll /create wl component naarfo ml fichier app-routing.module -->
 <button routerLink="/create">Creer membre</button>
 
-<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+<div>
+  <input type="text" placeholder="Rechercher par nom" [(ngModel)]="searchNom" (input)="applyFilters()">
+  <input type="text" placeholder="Rechercher par email" [(ngModel)]="searchEmail" (input)="applyFilters()">
+  <input type="text" placeholder="Rechercher par CIN" [(ngModel)]="searchCin" (input)="applyFilters()">
+  
+  <select [(ngModel)]="filterType" (change)="applyFilters()">
+    <option value="">Tous les types</option>
+    <option value="enc">Enseignant Chercheur</option>
+    <option value="etd">Etudiant</option>
+  </select>
+</div>
+
+<table mat-table [dataSource]="filteredData" class="mat-elevation-z8">
 
   <ng-container matColumnDef="ID">
     <th mat-header-cell *matHeaderCellDef> ID </th>
@@ -71,7 +61,8 @@
       </div>
       <div *ngIf="element.type === 'etd'">
         <strong>Diplome:</strong> {{element.diplome}}<br>
-        <strong>Date Inscription:</strong> {{element.dateInscription}}
+        <strong>Date Inscription:</strong> {{element.dateInscription}}<br>
+        <strong>Encadrent:</strong> {{element.encadrant ? element.encadrant.nom + ' ' + element.encadrant.prenom : 'Aucun'}}
       </div>
     </td>
   </ng-container>
