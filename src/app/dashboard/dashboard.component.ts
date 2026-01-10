@@ -23,7 +23,7 @@ export class DashboardComponent {
   chartLabels: string[] = ['A', 'B', 'C', 'D', 'E','F'];
   chartOptions: ChartOptions = {};
   constructor(private Ms: MembreService, private Es: EvenementService){
-    this.Ms.GetAllMembres().subscribe((resMembre)=>{
+    this.Ms.getAllMembres().subscribe((resMembre)=>{
       this.Nb_Membres=resMembre.length
     });
     this.Es.GetAllEvents().subscribe((resEvenement)=>{

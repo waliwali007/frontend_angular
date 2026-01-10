@@ -2,6 +2,7 @@ import { Component, OnInit, ɵɵqueryRefresh } from '@angular/core';
 import { MembreService } from '../../services/membre.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
+import { Membre } from 'src/models/Membre';
 
 
 @Component({
@@ -10,19 +11,20 @@ import { MatDialog } from '@angular/material/dialog';
   styleUrls: ['./membre.component.css'],
 })
 export class MembreComponent implements OnInit {
-  //Injection de dependances : mecanisme qui permet au component d'utiliser le service
-  constructor(private MS:MembreService, private dialog:MatDialog){}
-  dataSource:any[]= []
-  displayedColumns: String[] = ['ID', 'CIN', 'Name', 'Type', 'CV', 'Created At', 'Actions'];
-  //Invoquer le service
-  //recuperer les donnees et l'enregistrer dans le tableau dataSource
-  ngOnInit(){
-    this.MS.GetAllMembres().subscribe((res)=>{
-      this.dataSource=res
-    })
+  dataSource: any[] = [];
+  displayedColumns: string[] = ['ID', 'CIN', 'Nom', 'Prenom', 'Email', 'DateNaissance', 'Type', 'ChampsSpecifiques', 'Photo', 'CV', 'Actions'];
+  
+  constructor(private MS: MembreService, private dialog:MatDialog) {}
+  
+ ngOnInit() {
+    this.MS.getAllMembres().subscribe((data) => {
+      this.dataSource = data;
+    });
   }
+  
 
-  delete(id:String){
+
+  delete(id:number){
     //1) lancer la boite 
     let dialogRef = this.dialog.open(ConfirmDialogComponent, {
       height: '200px',
@@ -34,7 +36,7 @@ export class MembreComponent implements OnInit {
         //3) si click = delete
         this.MS.deleteMembre(id).subscribe(() => {
             //lazemni naamel refresh donc n3ayto l get
-            this.MS.GetAllMembres().subscribe((res)=>{
+            this.MS.getAllMembres().subscribe((res)=>{
               this.dataSource=res
             })
         })

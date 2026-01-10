@@ -1,8 +1,17 @@
 export interface Membre{ //k n7ot classe lazemni nzid constructeur
-    id: String,
+    id: number,
     cin: String,
-    name: String,
-    type: String,
+    nom: String,
+    prenom: String,
+    dateNaissance: Date,
+    photo: String,
     cv: String,
-    createdDate: String,
+    email: String,
+    password: String,
+    type: String,
+    grade: String,
+    etablissement: String,
+    diplome: String,
+    dateInscription: Date,
+    
 }

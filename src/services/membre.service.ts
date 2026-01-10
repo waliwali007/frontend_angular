@@ -12,20 +12,34 @@ export class MembreService {
   constructor(private httpClient:HttpClient) { }
 
   //CRUD sur les membres
-  GetAllMembres(): Observable<any[]>{ //observable<notification>
-    return this.httpClient.get<any[]> ('http://localhost:9000/MEMBERMS/membres')
+  getAllMembres(): Observable<Membre[]>{ //observable<notification>
+    return this.httpClient.get<Membre[]> ('http://localhost:9000/MEMBERMS/membres')
+  }
+  AddEtudiant(membre: Membre): Observable<void>{ //observable<notification>
+    return this.httpClient.post<void> ('http://localhost:9000/MEMBERMS/membres/etudiants', membre)
+  }
+  AddEnseignant(membre: Membre): Observable<void>{ //observable<notification>
+    return this.httpClient.post<void> ('http://localhost:9000/MEMBERMS/membres/enseignants', membre)
   }
   AddMembre(membre: Membre): Observable<void>{ //observable<notification>
-    return this.httpClient.post<void> ('http://localhost:3000/members', membre)
+    return this.httpClient.post<void> ('http://localhost:9000/MEMBERMS/membres', membre)
   }
-  deleteMembre(id: String): Observable<void>{ //observable<notification>
-    return this.httpClient.delete<void> (`http://localhost:3000/members/${id}`)
+  deleteMembre(id: number): Observable<void>{ //observable<notification>
+    return this.httpClient.delete<void> (`http://localhost:9000/MEMBERMS/membres/${id}`)
   }
   getMembreById(id: String): Observable<Membre>{ //observable<notification>
-    return this.httpClient.get<Membre> (`http://localhost:3000/members/${id}`)
+    return this.httpClient.get<Membre> (`http://localhost:9000/MEMBERMS/membres/${id}`)
   }
-  updateMembre(id: String, membre: Membre): Observable<void>{ //observable<notification>
-    return this.httpClient.put<void> (`http://localhost:3000/members/${id}`, membre)
+  updateMembre(id: number, membre: Membre): Observable<void>{ //observable<notification>
+    return this.httpClient.put<void> (`http://localhost:9000/MEMBERMS/membres/${id}`, membre)
+  }
+
+  updateEtudiant(id: number, membre: Membre): Observable<void> {
+    return this.httpClient.put<void>(`http://localhost:9000/MEMBERMS/membres/etudiants/${id}`, membre)
+  }
+
+  updateEnseignant(id: number, membre: Membre): Observable<void> {
+    return this.httpClient.put<void>(`http://localhost:9000/MEMBERMS/membres/enseignants/${id}`, membre)
   }
 
 }

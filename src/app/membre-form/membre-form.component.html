@@ -1,27 +1,72 @@
-<form [formGroup] = "form" (ngSubmit)= "sub()">
-    <mat-form-field appearance="fill">
-        <input matInput placeholder="Cin" formControlName="cin">
-    </mat-form-field>
-    
-    <mat-form-field appearance="fill">
-        <input matInput placeholder="Cin" formControlName="cin">
-    </mat-form-field>
+<form [formGroup]="form" (ngSubmit)="sub()">
 
-    <mat-form-field appearance="fill">
-        <input matInput placeholder="Name" formControlName="name">
-    </mat-form-field>
+  <mat-form-field appearance="fill" *ngIf="!isUpdateMode">
+    <mat-label>Type</mat-label>
+    <mat-select formControlName="type" (selectionChange)="onTypeChange()">
+      <mat-option value="etd">Etudiant</mat-option>
+      <mat-option value="enc">Enseignant Chercheur</mat-option>
+    </mat-select>
+  </mat-form-field>
 
-    <mat-form-field appearance="fill">
-        <input matInput placeholder="Type" formControlName="type">
-    </mat-form-field>
+  <mat-form-field appearance="fill">
+    <mat-label>CIN</mat-label>
+    <input matInput formControlName="cin">
+  </mat-form-field>
 
-    <mat-form-field appearance="fill">
-        <input matInput placeholder="CV" formControlName="cv">
-    </mat-form-field>
+  <mat-form-field appearance="fill">
+    <mat-label>Nom</mat-label>
+    <input matInput formControlName="nom">
+  </mat-form-field>
 
-    <mat-form-field appearance="fill">
-        <input matInput placeholder="Created Date" formControlName="createdDate">
-    </mat-form-field>
+  <mat-form-field appearance="fill">
+    <mat-label>Prénom</mat-label>
+    <input matInput formControlName="prenom">
+  </mat-form-field>
 
-    <button type="submit">submit</button>
+  <mat-form-field appearance="fill">
+    <mat-label>Email</mat-label>
+    <input matInput type="email" formControlName="email">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Date de naissance</mat-label>
+    <input matInput type="date" formControlName="dateNaissance">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Photo</mat-label>
+    <input matInput formControlName="photo">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>CV</mat-label>
+    <input matInput formControlName="cv">
+  </mat-form-field>
+
+  <!-- Champs pour Enseignant Chercheur -->
+  <mat-form-field appearance="fill" *ngIf="form.get('type')?.value === 'enc'">
+    <mat-label>Grade</mat-label>
+    <input matInput formControlName="grade">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" *ngIf="form.get('type')?.value === 'enc'">
+    <mat-label>Etablissement</mat-label>
+    <input matInput formControlName="etablissement">
+  </mat-form-field>
+
+  <!-- Champs pour Etudiant -->
+  <mat-form-field appearance="fill" *ngIf="form.get('type')?.value === 'etd'">
+    <mat-label>Diplome</mat-label>
+    <input matInput formControlName="diplome">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" *ngIf="form.get('type')?.value === 'etd'">
+    <mat-label>Date Inscription</mat-label>
+    <input matInput type="date" formControlName="dateInscription">
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit">
+    Enregistrer
+  </button>
+
 </form>

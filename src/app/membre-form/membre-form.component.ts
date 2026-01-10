@@ -9,55 +9,98 @@ import { ActivatedRoute, Router } from '@angular/router';
   styleUrls: ['./membre-form.component.css']
 })
 export class MembreFormComponent implements OnInit{
-   //Injection de dependances : mecanisme qui permet au component d'utiliser le service
-  constructor(private MS:MembreService, private router:Router, private activatedRoute:ActivatedRoute){} //taatik la route active
-  // declaration de form
+  constructor(private MS:MembreService, private router:Router, private activatedRoute:ActivatedRoute){}
+  
   form!: FormGroup
-  //initialisation de form 
-  ngOnInit(){
-    //1) recuperer la route actif : yaamelha image b snapshot baad yfragmentiha
-    const idCourant = this.activatedRoute.snapshot.params['id']
-    //2) chercher id
+  isUpdateMode: boolean = false;
 
-    //3) si id existe => getMembreById (id)
+  formatDateForInput(date: any): string | null {
+  if (!date) return null;
+  const d = new Date(date);
+  return d.toISOString().split('T')[0]; // yyyy-MM-dd
+}
+
+  
+  ngOnInit(){
+    const idCourant = this.activatedRoute.snapshot.params['id']
+    
     if(idCourant){
+      this.isUpdateMode = true;
       this.MS.getMembreById(idCourant).subscribe((m)=>{
         this.form = new FormGroup({
-          cin: new FormControl(m.cin),
-          name: new FormControl(m.name),
           type: new FormControl(m.type),
+          cin: new FormControl(m.cin),
+          nom: new FormControl(m.nom),
+          prenom: new FormControl(m.prenom),
+          email: new FormControl(m.email),
+          dateNaissance: new FormControl(this.formatDateForInput(m.dateNaissance)),
+          photo: new FormControl(m.photo),
           cv: new FormControl(m.cv),
-          createdDate: new FormControl(m.createdDate),
+          grade: new FormControl(m.grade || null),
+          etablissement: new FormControl(m.etablissement || null),
+          diplome: new FormControl(m.diplome || null),
+          dateInscription: new FormControl(this.formatDateForInput(m.dateInscription))
         })
       })
     }
-    //else je suis dans create
     else{
+      this.isUpdateMode = false;
       this.form = new FormGroup({
-        cin: new FormControl(null),
-        name: new FormControl(null),
         type: new FormControl(null),
+        cin: new FormControl(null),
+        nom: new FormControl(null),
+        prenom: new FormControl(null),
+        email: new FormControl(null),
+        dateNaissance: new FormControl(null),
+        photo: new FormControl(null),
         cv: new FormControl(null),
-        createdDate: new FormControl(null),
+        grade: new FormControl(null),
+        etablissement: new FormControl(null),
+        diplome: new FormControl(null),
+        dateInscription: new FormControl(null)
       })
     }
   }
-  //recuperation de donnees
+
+  onTypeChange(){
+    this.form.patchValue({
+      grade: null,
+      etablissement: null,
+      diplome: null,
+      dateInscription: null
+    })
+  }
+  
   sub(){
-    //1) recuperer la route actif : yaamelha image b snapshot baad yfragmentiha
     const idCourant = this.activatedRoute.snapshot.params['id']
-    //2) chercher id
-    //3) si id existe => modifier membre (id)
+    const type = this.form.value.type
+    
+    const membreData = { ...this.form.value };
+    delete membreData.type;
+    
     if(idCourant){
-      this.MS.updateMembre(idCourant, this.form.value).subscribe(()=>{
-        this.router.navigate([''])
-      })
+      if(type === 'etd'){
+        this.MS.updateEtudiant(idCourant, membreData).subscribe(()=>{
+          this.router.navigate([''])
+        })
+      }
+      else if(type === 'enc'){
+        this.MS.updateEnseignant(idCourant, membreData).subscribe(()=>{
+          this.router.navigate([''])
+        })
+      }
     }
-    //else naamel add membre
     else{
-      this.MS.AddMembre(this.form.value).subscribe(()=>{
-      this.router.navigate([''])
-    }) // 3ana void m9abla l observer
+      if(type === 'etd'){
+        this.MS.AddEtudiant(membreData).subscribe(()=>{
+          this.router.navigate([''])
+        })
+      }
+      else if(type === 'enc'){
+        this.MS.AddEnseignant(membreData).subscribe(()=>{
+          this.router.navigate([''])
+        })
+      }
     }
   }
 }
