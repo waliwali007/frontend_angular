@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ArticleComponent } from './article.component';
+import { ModalpubComponent } from './modalpub.component';
 
-describe('ArticleComponent', () => {
-  let component: ArticleComponent;
-  let fixture: ComponentFixture<ArticleComponent>;
+describe('ModalpubComponent', () => {
+  let component: ModalpubComponent;
+  let fixture: ComponentFixture<ModalpubComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ArticleComponent]
+      declarations: [ModalpubComponent]
     });
-    fixture = TestBed.createComponent(ArticleComponent);
+    fixture = TestBed.createComponent(ModalpubComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

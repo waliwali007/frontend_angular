@@ -1,0 +1,35 @@
+<mat-dialog-content [formGroup]="form">
+    <mat-form-field>
+        <input matInput
+                placeholder="Type"
+               formControlName="type">
+    </mat-form-field>
+
+    <mat-form-field>
+        <input matInput
+                placeholder="Titre"
+               formControlName="titre">
+    </mat-form-field>
+
+    <mat-form-field>
+        <input matInput
+                placeholder="Lien"
+               formControlName="lien">
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Date</mat-label>
+        <input matInput type="date" formControlName="date">
+    </mat-form-field>
+    
+    <mat-form-field>
+        <input matInput
+                placeholder="Source PDF"
+               formControlName="sourcePDF">
+    </mat-form-field>
+ 
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button class="mat-raised-button"(click)="close()">Close</button>
+    <button class="mat-raised-button mat-primary"(click)="save()">Save</button>
+</mat-dialog-actions>

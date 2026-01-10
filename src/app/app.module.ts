@@ -26,7 +26,6 @@ import { firebaseConfig } from './environment';
 import { EvenementComponent } from './evenement/evenement.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { OutilComponent } from './outil/outil.component';
-import { ArticleComponent } from './article/article.component';
 import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatSortModule} from '@angular/material/sort';
 import { ModalevtComponent } from './modalevt/modalevt.component';
@@ -37,6 +36,8 @@ import {MatCardModule} from '@angular/material/card';
 import { MatSelectModule } from '@angular/material/select';
 import { AffecterEncadrentDialogComponent } from './affecter-encadrent-dialog/affecter-encadrent-dialog.component';
 import { ModaloutilComponent } from './modaloutil/modaloutil.component';
+import { PublicationComponent } from './publication/publication.component';
+import { ModalpubComponent } from './modalpub/modalpub.component';
 
 
 
@@ -51,10 +52,11 @@ import { ModaloutilComponent } from './modaloutil/modaloutil.component';
     EvenementComponent,
     DashboardComponent,
     OutilComponent,
-    ArticleComponent,
     ModalevtComponent,
     AffecterEncadrentDialogComponent,
-    ModaloutilComponent
+    ModaloutilComponent,
+    PublicationComponent,
+    ModalpubComponent
   ],
   imports: [
     BrowserModule,

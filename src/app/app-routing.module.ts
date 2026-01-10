@@ -6,8 +6,8 @@ import { LoginComponent } from './login/login.component';
 import { EvenementComponent } from './evenement/evenement.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { OutilComponent } from './outil/outil.component';
-import { ArticleComponent } from './article/article.component';
 import { AffecterEncadrentDialogComponent } from './affecter-encadrent-dialog/affecter-encadrent-dialog.component';
+import { PublicationComponent } from './publication/publication.component';
 // l'ordre intervient il faut que ** soit en bas
 const routes: Routes = [
 
@@ -45,8 +45,8 @@ const routes: Routes = [
     component: OutilComponent
   },
   {
-    path: 'articles', 
-    component: ArticleComponent
+    path: 'publications', 
+    component: PublicationComponent
   },
   {
     path: ':id', // contenu dynamique bin les page front , men api rest n7ot $
