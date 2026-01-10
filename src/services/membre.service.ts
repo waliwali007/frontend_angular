@@ -13,7 +13,7 @@ export class MembreService {
 
   //CRUD sur les membres
   GetAllMembres(): Observable<any[]>{ //observable<notification>
-    return this.httpClient.get<any[]> ('http://localhost:3000/members')
+    return this.httpClient.get<any[]> ('http://localhost:9000/MEMBERMS/membres')
   }
   AddMembre(membre: Membre): Observable<void>{ //observable<notification>
     return this.httpClient.post<void> ('http://localhost:3000/members', membre)
