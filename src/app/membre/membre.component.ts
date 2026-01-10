@@ -3,6 +3,8 @@ import { MembreService } from '../../services/membre.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { Membre } from 'src/models/Membre';
+import { AffecterEncadrentDialogComponent } from '../affecter-encadrent-dialog/affecter-encadrent-dialog.component';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -20,7 +22,7 @@ export class MembreComponent implements OnInit {
   searchCin: string = '';
   filterType: string = '';
 
-  constructor(private MS: MembreService, private dialog:MatDialog) {}
+  constructor(private MS: MembreService, private dialog:MatDialog, private router:Router) {}
   
  ngOnInit() {
     this.MS.getAllMembres().subscribe((data) => {
@@ -62,5 +64,21 @@ export class MembreComponent implements OnInit {
       }
     });
     
+  }
+  affecterEncadrant(){
+    let dialogRef = this.dialog.open(AffecterEncadrentDialogComponent, {
+      height: '300px',
+      width: '400px',
+      // selectedEtudiantId,selectedEnseignantId
+    });
+    dialogRef.afterClosed().subscribe((res)=>{
+      if(res){
+        this.MS.affecterEncadrant(res.etudiantId, res.enseignantId).subscribe(()=>{
+          this.router.navigate(['member'])
+      })
+      }
+      
+    }
+    )
   }
 }

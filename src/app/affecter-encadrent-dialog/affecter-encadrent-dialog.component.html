@@ -1,1 +1,29 @@
-<p>affecter-encadrent-dialog works!</p>
+<h2 mat-dialog-title>Affecter un encadrant</h2>
+<mat-dialog-content>
+  <p>Cette action va ajouter un encadrant à l'étudiant</p>
+  
+  <div>
+    <label>Sélectionner un étudiant:</label>
+    <select [(ngModel)]="selectedEtudiantId">
+      <option [value]="0">Choisir un étudiant</option>
+      <option *ngFor="let etd of etudiants" [value]="etd.id">
+        {{etd.nom}} {{etd.prenom}}
+      </option>
+    </select>
+  </div>
+  
+  <div>
+    <label>Sélectionner un encadrant:</label>
+    <select [(ngModel)]="selectedEnseignantId">
+      <option [value]="0">Choisir un encadrant</option>
+      <option *ngFor="let ens of enseignants" [value]="ens.id">
+        {{ens.nom}} {{ens.prenom}}
+      </option>
+    </select>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button matButton mat-dialog-close>Annuler</button>
+  <button matButton [mat-dialog-close]="{etudiantId: selectedEtudiantId, enseignantId: selectedEnseignantId}">Affecter</button>
+</mat-dialog-actions>

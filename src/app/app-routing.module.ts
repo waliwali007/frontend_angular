@@ -7,6 +7,7 @@ import { EvenementComponent } from './evenement/evenement.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { OutilComponent } from './outil/outil.component';
 import { ArticleComponent } from './article/article.component';
+import { AffecterEncadrentDialogComponent } from './affecter-encadrent-dialog/affecter-encadrent-dialog.component';
 // l'ordre intervient il faut que ** soit en bas
 const routes: Routes = [
 
@@ -19,6 +20,12 @@ const routes: Routes = [
     path: 'create', 
     pathMatch:'full',
     component: MembreFormComponent
+  },
+
+   {
+    path: 'affecter-encadrent', 
+    pathMatch:'full',
+    component: AffecterEncadrentDialogComponent
   },
 
   {

@@ -1,4 +1,5 @@
 <button routerLink="/create">Creer membre</button>
+<button (click)="affecterEncadrant()">Affecter un encadrant</button>
 
 <div>
   <input type="text" placeholder="Rechercher par nom" [(ngModel)]="searchNom" (input)="applyFilters()">

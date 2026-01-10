@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
@@ -41,5 +41,13 @@ export class MembreService {
   updateEnseignant(id: number, membre: Membre): Observable<void> {
     return this.httpClient.put<void>(`http://localhost:9000/MEMBERMS/membres/enseignants/${id}`, membre)
   }
+
+  affecterEncadrant(idEtd: number, idEns: number): Observable<void> {
+  const params = new HttpParams()
+    .set('idEtd', idEtd.toString())
+    .set('idEns', idEns.toString());
+    
+  return this.httpClient.post<void>('http://localhost:9000/MEMBERMS/membres/affecter-etudiant', null, { params });
+}
 
 }

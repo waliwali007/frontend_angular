@@ -35,7 +35,6 @@ import {MatNativeDateModule} from '@angular/material/core';
 import { NgChartsModule } from 'ng2-charts';
 import {MatCardModule} from '@angular/material/card';
 import { MatSelectModule } from '@angular/material/select';
-import { AffecterEncadrentComponent } from './affecter-encadrent/affecter-encadrent.component';
 import { AffecterEncadrentDialogComponent } from './affecter-encadrent-dialog/affecter-encadrent-dialog.component';
 
 
@@ -53,7 +52,6 @@ import { AffecterEncadrentDialogComponent } from './affecter-encadrent-dialog/af
     OutilComponent,
     ArticleComponent,
     ModalevtComponent,
-    AffecterEncadrentComponent,
     AffecterEncadrentDialogComponent
   ],
   imports: [
