@@ -36,6 +36,7 @@ import { NgChartsModule } from 'ng2-charts';
 import {MatCardModule} from '@angular/material/card';
 import { MatSelectModule } from '@angular/material/select';
 import { AffecterEncadrentDialogComponent } from './affecter-encadrent-dialog/affecter-encadrent-dialog.component';
+import { ModaloutilComponent } from './modaloutil/modaloutil.component';
 
 
 
@@ -52,7 +53,8 @@ import { AffecterEncadrentDialogComponent } from './affecter-encadrent-dialog/af
     OutilComponent,
     ArticleComponent,
     ModalevtComponent,
-    AffecterEncadrentDialogComponent
+    AffecterEncadrentDialogComponent,
+    ModaloutilComponent
   ],
   imports: [
     BrowserModule,
