@@ -13,6 +13,7 @@ export class MembreFormComponent implements OnInit{
   
   form!: FormGroup
   isUpdateMode: boolean = false;
+  encadrantActuel: any = null;
 
   formatDateForInput(date: any): string | null {
   if (!date) return null;
@@ -27,6 +28,7 @@ export class MembreFormComponent implements OnInit{
     if(idCourant){
       this.isUpdateMode = true;
       this.MS.getMembreById(idCourant).subscribe((m)=>{
+        this.encadrantActuel = m.encadrant;
         this.form = new FormGroup({
           type: new FormControl(m.type),
           cin: new FormControl(m.cin),
@@ -39,7 +41,8 @@ export class MembreFormComponent implements OnInit{
           grade: new FormControl(m.grade || null),
           etablissement: new FormControl(m.etablissement || null),
           diplome: new FormControl(m.diplome || null),
-          dateInscription: new FormControl(this.formatDateForInput(m.dateInscription))
+          dateInscription: new FormControl(this.formatDateForInput(m.dateInscription)),
+          encadrantId: new FormControl(m.encadrant ? m.encadrant.id : null)
         })
       })
     }
@@ -80,9 +83,13 @@ export class MembreFormComponent implements OnInit{
     
     if(idCourant){
       if(type === 'etd'){
-        this.MS.updateEtudiant(idCourant, membreData).subscribe(()=>{
-          this.router.navigate(['member'])
-        })
+        const encadrantId = this.form.value.encadrantId;
+        if(encadrantId === null){
+          delete membreData.encadrantId;
+          this.MS.updateEtudiant(idCourant, membreData).subscribe(()=>{
+            this.router.navigate(['member'])
+          })
+        }
       }
       else if(type === 'enc'){
         this.MS.updateEnseignant(idCourant, membreData).subscribe(()=>{

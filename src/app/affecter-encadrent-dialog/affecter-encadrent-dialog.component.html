@@ -4,8 +4,8 @@
   
   <div>
     <label>Sélectionner un étudiant:</label>
-    <select [(ngModel)]="selectedEtudiantId">
-      <option [value]="0">Choisir un étudiant</option>
+    <select [(ngModel)]="selectedEtudiantId" required>
+      <option [value]="null">Choisir un étudiant</option>
       <option *ngFor="let etd of etudiants" [value]="etd.id">
         {{etd.nom}} {{etd.prenom}}
       </option>
@@ -14,8 +14,8 @@
   
   <div>
     <label>Sélectionner un encadrant:</label>
-    <select [(ngModel)]="selectedEnseignantId">
-      <option [value]="0">Choisir un encadrant</option>
+    <select [(ngModel)]="selectedEnseignantId" required>
+      <option [value]="null">Choisir un encadrant</option>
       <option *ngFor="let ens of enseignants" [value]="ens.id">
         {{ens.nom}} {{ens.prenom}}
       </option>
@@ -25,5 +25,6 @@
 
 <mat-dialog-actions>
   <button matButton mat-dialog-close>Annuler</button>
-  <button matButton [mat-dialog-close]="{etudiantId: selectedEtudiantId, enseignantId: selectedEnseignantId}">Affecter</button>
+  <button  mat-raised-button color="primary"
+          [disabled]="!selectedEtudiantId || !selectedEnseignantId" matButton [mat-dialog-close]="{etudiantId: selectedEtudiantId, enseignantId: selectedEnseignantId}">Affecter</button>
 </mat-dialog-actions>

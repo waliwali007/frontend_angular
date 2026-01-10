@@ -65,6 +65,16 @@
     <input matInput type="date" formControlName="dateInscription">
   </mat-form-field>
 
+<mat-form-field appearance="fill" *ngIf="form.get('type')?.value === 'etd' && isUpdateMode">
+  <mat-label>Encadrant</mat-label>
+  <mat-select formControlName="encadrantId">
+    <mat-option [value]="null">Aucun</mat-option>
+    <mat-option [value]="encadrantActuel?.id" *ngIf="encadrantActuel">
+      {{encadrantActuel.nom}} {{encadrantActuel.prenom}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
   <button mat-raised-button color="primary" type="submit">
     Enregistrer
   </button>

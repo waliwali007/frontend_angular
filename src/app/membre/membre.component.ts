@@ -59,6 +59,7 @@ export class MembreComponent implements OnInit {
             //lazemni naamel refresh donc n3ayto l get
             this.MS.getAllMembres().subscribe((res)=>{
               this.dataSource=res
+              this.filteredData = [...res]
             })
         })
       }
@@ -74,7 +75,10 @@ export class MembreComponent implements OnInit {
     dialogRef.afterClosed().subscribe((res)=>{
       if(res){
         this.MS.affecterEncadrant(res.etudiantId, res.enseignantId).subscribe(()=>{
-          this.router.navigate(['member'])
+          this.MS.getAllMembres().subscribe((res)=>{
+            this.dataSource=res
+            this.filteredData = [...res]
+          })
       })
       }
       
