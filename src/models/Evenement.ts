@@ -1,5 +1,5 @@
 export interface Evenement{ //k n7ot classe lazemni nzid constructeur
-    id: String,
+    id: number,
     titre: String,
     dateDebut: String,
     dateFin: String,

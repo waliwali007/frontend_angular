@@ -6,6 +6,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Evenement } from 'src/models/Evenement';
 import { EvenementService } from 'src/services/evenement.service';
 import { ModalevtComponent } from '../modalevt/modalevt.component';
+import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-evenement',
@@ -58,7 +59,7 @@ export class EvenementComponent implements AfterViewInit{
     let dialogREF = this.dialog.open(ModalevtComponent, dialogConfig)
     dialogREF.afterClosed().subscribe((resForm)=>{
       if(resForm){
-        this.es.updateEvenement(id, resForm).subscribe(()=>{
+        this.es.updateEvenement(Number(id), resForm).subscribe(()=>{
           this.es.GetAllEvents().subscribe((data)=>{
             this.dataSource = new MatTableDataSource(data);
           })
@@ -66,4 +67,24 @@ export class EvenementComponent implements AfterViewInit{
       }
     })
   }
+    delete(id:number){
+      //1) lancer la boite 
+      let dialogRef = this.dialog.open(ConfirmDialogComponent, {
+        height: '200px',
+        width: '300px',
+      });
+      //2) attendre la res de user : on va utiliser le patron observable
+      dialogRef.afterClosed().subscribe(result => {
+        if (result){ //fl html teb3ath true 5ater
+          //3) si click = delete
+          this.es.deleteEvenement(id).subscribe(() => {
+              //lazemni naamel refresh donc n3ayto l get
+              this.es.GetAllEvents().subscribe((data)=>{
+                this.dataSource = new MatTableDataSource(data);
+              })
+          })
+        }
+      });
+      
+    }
 }
