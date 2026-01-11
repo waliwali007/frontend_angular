@@ -5,6 +5,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Membre } from 'src/models/Membre';
 import { AffecterEncadrentDialogComponent } from '../affecter-encadrent-dialog/affecter-encadrent-dialog.component';
 import { Router } from '@angular/router';
+import { DetailsMembreComponent } from '../details-membre/details-membre.component';
 
 
 @Component({
@@ -15,7 +16,7 @@ import { Router } from '@angular/router';
 export class MembreComponent implements OnInit {
   dataSource: any[] = [];
   filteredData: any[] = [];
-  displayedColumns: string[] = ['ID', 'CIN', 'Nom', 'Prenom', 'Email', 'DateNaissance', 'Type', 'ChampsSpecifiques', 'Photo', 'CV', 'Actions'];
+  displayedColumns: string[] = ['Details','ID', 'CIN', 'Nom', 'Prenom', 'Email', 'DateNaissance', 'Type', 'ChampsSpecifiques', 'Photo', 'CV', 'Actions'];
   
   searchNom: string = '';
   searchEmail: string = '';
@@ -84,5 +85,13 @@ export class MembreComponent implements OnInit {
       
     }
     )
+  }
+  voirDetails(id: number) {
+    this.MS.getFullMembre(id).subscribe(res => {
+      this.dialog.open(DetailsMembreComponent, {
+        width: '600px',
+        data: res
+      });
+    });
   }
 }

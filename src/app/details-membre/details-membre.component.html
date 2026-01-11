@@ -1,0 +1,151 @@
+<h2 mat-dialog-title>Détails du membre</h2>
+
+<mat-dialog-content class="details-container">
+
+  <!-- ================= INFOS GENERALES ================= -->
+  <mat-card class="section-card">
+    <mat-card-title>Informations générales</mat-card-title>
+    <mat-card-content>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">ID</span>
+          <strong>{{ data.id }}</strong>
+        </div>
+        <div class="info-item">
+          <span class="info-label">CIN</span>
+          <strong>{{ data.cin }}</strong>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Nom</span>
+          <strong>{{ data.nom }}</strong>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Prénom</span>
+          <strong>{{ data.prenom }}</strong>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Email</span>
+          <strong>{{ data.email }}</strong>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Date de naissance</span>
+          <strong>{{ data.dateNaissance | date:'dd/MM/yyyy' }}</strong>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Type</span>
+          <strong>
+            {{ data.type === 'enc' ? 'Enseignant Chercheur' : 'Étudiant' }}
+          </strong>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- ================= ETUDIANT ================= -->
+  <mat-card class="section-card" *ngIf="data.type === 'etd'">
+    <mat-card-title>Informations étudiant</mat-card-title>
+    <mat-card-content>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Diplôme</span>
+          <strong>{{ data.diplome }}</strong>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Date d'inscription</span>
+          <strong>{{ data.dateInscription | date:'dd/MM/yyyy' }}</strong>
+        </div>
+      </div>
+
+      <mat-divider class="section-divider"></mat-divider>
+
+      <h4 class="subsection-title">Encadrant</h4>
+      <div *ngIf="data.encadrant; else noEncadrant" class="encadrant-box">
+        <div class="encadrant-name">
+          {{ data.encadrant.nom }} {{ data.encadrant.prenom }}
+        </div>
+        <div class="encadrant-info">
+          <span>Grade : {{ data.encadrant.grade }}</span>
+          <span>Établissement : {{ data.encadrant.etablissement }}</span>
+        </div>
+      </div>
+      <ng-template #noEncadrant>
+        <p class="empty">Aucun encadrant affecté</p>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- ================= PUBLICATIONS ================= -->
+  <mat-card class="section-card">
+    <mat-card-title>Publications</mat-card-title>
+    <mat-card-content>
+      <div *ngIf="data.pubs?.length; else noPubs">
+        <div class="list-item" *ngFor="let pub of data.pubs; let last = last">
+          <div class="item-header">
+            <strong class="item-title">{{ pub.titre }}</strong>
+            <a [href]="pub.lien" target="_blank" class="item-link" mat-button color="primary">
+              Voir publication
+            </a>
+          </div>
+          <div class="item-meta">
+            <span class="meta-badge">{{ pub.type }}</span>
+            <span class="meta-date">{{ pub.date | date:'dd/MM/yyyy' }}</span>
+          </div>
+          <mat-divider *ngIf="!last" class="item-divider"></mat-divider>
+        </div>
+      </div>
+      <ng-template #noPubs>
+        <p class="empty">Aucune publication</p>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- ================= OUTILS ================= -->
+  <mat-card class="section-card">
+    <mat-card-title>Outils</mat-card-title>
+    <mat-card-content>
+      <div *ngIf="data.tools?.length; else noTools">
+        <div class="list-item" *ngFor="let tool of data.tools; let last = last">
+          <div class="item-header">
+            <strong class="item-title">Outil #{{ tool.id }}</strong>
+          </div>
+          <div class="item-meta">
+            <span class="meta-info">Source : {{ tool.source }}</span>
+            <span class="meta-date">{{ tool.date | date:'dd/MM/yyyy' }}</span>
+          </div>
+          <mat-divider *ngIf="!last" class="item-divider"></mat-divider>
+        </div>
+      </div>
+      <ng-template #noTools>
+        <p class="empty">Aucun outil</p>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- ================= EVENEMENTS ================= -->
+  <mat-card class="section-card">
+    <mat-card-title>Événements</mat-card-title>
+    <mat-card-content>
+      <div *ngIf="data.events?.length; else noEvents">
+        <div class="list-item" *ngFor="let ev of data.events; let last = last">
+          <strong class="item-title">{{ ev.titre }}</strong>
+          <div class="item-meta">
+            <span class="meta-date">
+              {{ ev.dateDebut | date:'dd/MM/yyyy' }} → {{ ev.dateFin | date:'dd/MM/yyyy' }}
+            </span>
+          </div>
+          <mat-divider *ngIf="!last" class="item-divider"></mat-divider>
+        </div>
+      </div>
+      <ng-template #noEvents>
+        <p class="empty">Aucun événement</p>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-flat-button color="primary" mat-dialog-close>
+    Fermer
+  </button>
+</mat-dialog-actions>

@@ -42,6 +42,8 @@ import { AffecterElementComponent } from './affecter-element/affecter-element.co
 import { MatButtonModule } from '@angular/material/button';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatDividerModule } from '@angular/material/divider';
+import { DetailsMembreComponent } from './details-membre/details-membre.component';
+import { MatChipsModule } from '@angular/material/chips';
 
 
 
@@ -61,7 +63,8 @@ import { MatDividerModule } from '@angular/material/divider';
     ModaloutilComponent,
     PublicationComponent,
     ModalpubComponent,
-    AffecterElementComponent
+    AffecterElementComponent,
+    DetailsMembreComponent
   ],
   imports: [
     BrowserModule,
@@ -90,7 +93,8 @@ import { MatDividerModule } from '@angular/material/divider';
     MatSelectModule,
     MatButtonModule,
     MatDividerModule,
-    MatRadioModule
+    MatRadioModule,
+    MatChipsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

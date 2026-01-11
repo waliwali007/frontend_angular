@@ -1,0 +1,185 @@
+.details-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 8px 0;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.section-card {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border-radius: 8px;
+}
+
+.section-card mat-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.section-card mat-card-content {
+  padding-top: 0;
+}
+
+/* Grille d'informations */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-label {
+  color: #666;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-item strong {
+  font-size: 15px;
+  color: #222;
+  word-break: break-word;
+}
+
+/* Section Encadrant */
+.section-divider {
+  margin: 20px 0;
+}
+
+.subsection-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #444;
+  margin: 0 0 12px 0;
+}
+
+.encadrant-box {
+  background: linear-gradient(135deg, #f5f7fa 0%, #f0f2f5 100%);
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #3f51b5;
+}
+
+.encadrant-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.encadrant-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.encadrant-info span {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Listes (Publications, Outils, Événements) */
+.list-item {
+  padding: 16px 0;
+}
+
+.list-item:first-child {
+  padding-top: 0;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.item-title {
+  font-size: 15px;
+  color: #222;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.item-link {
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+  color: #666;
+}
+
+.meta-badge {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.meta-date {
+  color: #777;
+  font-size: 13px;
+}
+
+.meta-info {
+  color: #666;
+  font-size: 13px;
+}
+
+.item-divider {
+  margin-top: 16px;
+}
+
+/* Messages vides */
+.empty {
+  color: #999;
+  font-style: italic;
+  font-size: 14px;
+  text-align: center;
+  padding: 20px;
+  margin: 0;
+}
+
+/* Actions du dialogue */
+mat-dialog-actions {
+  padding: 16px 24px;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .item-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .item-link {
+    align-self: flex-start;
+  }
+}

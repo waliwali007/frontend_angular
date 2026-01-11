@@ -88,7 +88,9 @@ export class MembreService {
     return this.httpClient.delete<void>(`http://localhost:9000/MEMBERMS/membres/${idMembre}/evenements/${idEvenement}`)
   }
 
-  
+  getFullMembre(idMembre:number): Observable<any[]>{
+    return this.httpClient.get<any[]>(`http://localhost:9000/MEMBERMS/membres/fullmember/${idMembre}`)
+  }
 
 
 }
