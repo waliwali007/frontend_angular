@@ -38,6 +38,8 @@ import { AffecterEncadrentDialogComponent } from './affecter-encadrent-dialog/af
 import { ModaloutilComponent } from './modaloutil/modaloutil.component';
 import { PublicationComponent } from './publication/publication.component';
 import { ModalpubComponent } from './modalpub/modalpub.component';
+import { AffecterElementComponent } from './affecter-element/affecter-element.component';
+import { MatButtonModule } from '@angular/material/button';
 
 
 
@@ -56,7 +58,8 @@ import { ModalpubComponent } from './modalpub/modalpub.component';
     AffecterEncadrentDialogComponent,
     ModaloutilComponent,
     PublicationComponent,
-    ModalpubComponent
+    ModalpubComponent,
+    AffecterElementComponent
   ],
   imports: [
     BrowserModule,
@@ -82,7 +85,8 @@ import { ModalpubComponent } from './modalpub/modalpub.component';
     MatNativeDateModule,
     NgChartsModule,
     MatCardModule,
-    MatSelectModule
+    MatSelectModule,
+    MatButtonModule
   ],
   providers: [],
   bootstrap: [AppComponent]

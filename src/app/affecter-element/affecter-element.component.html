@@ -1,0 +1,35 @@
+<mat-list *ngIf="publications?.length">
+
+  <mat-list-item *ngFor="let pub of publications">
+
+    <div matLine class="title">
+      {{ pub.titre }}
+    </div>
+
+    <div matLine class="subtitle">
+      {{ pub.type }} | {{ pub.date | date:'yyyy-MM-dd HH:mm' }}
+    </div>
+
+    <!-- BOUTON AFFECTER -->
+    <button mat-raised-button
+            color="primary"
+            matListItemMeta
+            *ngIf="!estAffectee(pub.id)"
+            (click)="affecterPublication(pub.id)">
+      <mat-icon>add</mat-icon>
+      Affecter
+    </button>
+
+    <!-- BOUTON SUPPRIMER -->
+    <button mat-raised-button
+            color="warn"
+            matListItemMeta
+            *ngIf="estAffectee(pub.id)"
+            (click)="supprimerPublication(pub.id)">
+      <mat-icon>delete</mat-icon>
+      Supprimer
+    </button>
+
+  </mat-list-item>
+
+</mat-list>

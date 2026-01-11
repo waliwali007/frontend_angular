@@ -8,6 +8,7 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { OutilComponent } from './outil/outil.component';
 import { AffecterEncadrentDialogComponent } from './affecter-encadrent-dialog/affecter-encadrent-dialog.component';
 import { PublicationComponent } from './publication/publication.component';
+import { AffecterElementComponent } from './affecter-element/affecter-element.component';
 // l'ordre intervient il faut que ** soit en bas
 const routes: Routes = [
 
@@ -51,6 +52,10 @@ const routes: Routes = [
   {
     path: ':id', // contenu dynamique bin les page front , men api rest n7ot $
     component: MembreFormComponent
+  },
+  {
+    path: 'affecter-element/:id', // contenu dynamique bin les page front , men api rest n7ot $
+    component: AffecterElementComponent
   },
   {
     path: '**',

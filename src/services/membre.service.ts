@@ -1,8 +1,8 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { Membre } from '../models/Membre';
+import { Publication } from 'src/models/Publication';
 
 @Injectable({
   providedIn: 'root'
@@ -43,11 +43,26 @@ export class MembreService {
   }
 
   affecterEncadrant(idEtd: number, idEns: number): Observable<void> {
-  const params = new HttpParams()
-    .set('idEtd', idEtd.toString())
-    .set('idEns', idEns.toString());
-    
-  return this.httpClient.post<void>('http://localhost:9000/MEMBERMS/membres/affecter-etudiant', null, { params });
-}
+    const params = new HttpParams()
+      .set('idEtd', idEtd.toString())
+      .set('idEns', idEns.toString());
+      
+    return this.httpClient.post<void>('http://localhost:9000/MEMBERMS/membres/affecter-etudiant', null, { params });
+  }
+
+  affecterPublication(idAuteur:number, idPublication:number): Observable <void> {
+    return this.httpClient.post<void>(`http://localhost:9000/MEMBERMS/membres/${idAuteur}/publications/${idPublication}`,null)
+  }
+
+  findPublicationsByAuteur(idAuteur:number): Observable <Publication[]> {
+    return this.httpClient.get<Publication[]>(`http://localhost:9000/MEMBERMS/membres/${idAuteur}/publications`)
+  }
+
+  deletePublicationsDeAuteur(idAuteur:number, idPublication:number): Observable <void> {
+    return this.httpClient.delete<void>(`http://localhost:9000/MEMBERMS/membres/${idAuteur}/publications/${idPublication}`)
+  }
+
+  
+
 
 }

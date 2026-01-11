@@ -12,7 +12,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 export class ModalpubComponent {
   form !: FormGroup
       constructor(public dialogRef: MatDialogRef<ModalpubComponent>,
-        @Inject(MAT_DIALOG_DATA) data:any, //data contient que c'est a ete envoyer a la boite
+        @Inject(MAT_DIALOG_DATA) data:any, //data contient que c'est a ete envoyer a la boite : Permet de passer des données du composant parent vers le dialog
         private PS:PublicationService)
       {
         if(data){
@@ -44,7 +44,7 @@ export class ModalpubComponent {
     }
   
     save() {
-      this.dialogRef.close(this.form.value);
+      this.dialogRef.close(this.form.value); // Ferme le dialog et retourne une valeur au composant parent
     }
   
     close() {
