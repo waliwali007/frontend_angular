@@ -40,6 +40,8 @@ import { PublicationComponent } from './publication/publication.component';
 import { ModalpubComponent } from './modalpub/modalpub.component';
 import { AffecterElementComponent } from './affecter-element/affecter-element.component';
 import { MatButtonModule } from '@angular/material/button';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatDividerModule } from '@angular/material/divider';
 
 
 
@@ -86,7 +88,9 @@ import { MatButtonModule } from '@angular/material/button';
     NgChartsModule,
     MatCardModule,
     MatSelectModule,
-    MatButtonModule
+    MatButtonModule,
+    MatDividerModule,
+    MatRadioModule
   ],
   providers: [],
   bootstrap: [AppComponent]

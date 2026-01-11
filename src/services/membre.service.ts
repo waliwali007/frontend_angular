@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Membre } from '../models/Membre';
 import { Publication } from 'src/models/Publication';
+import { Outil } from 'src/models/Outil';
 
 @Injectable({
   providedIn: 'root'
@@ -60,6 +61,18 @@ export class MembreService {
 
   deletePublicationsDeAuteur(idAuteur:number, idPublication:number): Observable <void> {
     return this.httpClient.delete<void>(`http://localhost:9000/MEMBERMS/membres/${idAuteur}/publications/${idPublication}`)
+  }
+
+  affecterOutil(idMembre:number, idOutil:number): Observable <void> {
+    return this.httpClient.post<void>(`http://localhost:9000/MEMBERMS/membres/${idMembre}/outils/${idOutil}`,null)
+  }
+
+  findOutilByMembre(idMembre:number): Observable <Outil[]> {
+    return this.httpClient.get<Outil[]>(`http://localhost:9000/MEMBERMS/membres/${idMembre}/outils`)
+  }
+
+  deleteOutilDeMembre(idMembre:number, idOutil:number): Observable <void> {
+    return this.httpClient.delete<void>(`http://localhost:9000/MEMBERMS/membres/${idMembre}/outils/${idOutil}`)
   }
 
   

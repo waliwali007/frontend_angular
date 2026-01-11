@@ -1,35 +1,63 @@
-<mat-list *ngIf="publications?.length">
+<h2>Affecter des éléments au membre</h2>
 
-  <mat-list-item *ngFor="let pub of publications">
+<mat-radio-group [(ngModel)]="mode" class="mode-selector">
+  <mat-radio-button value="publication">Publications</mat-radio-button>
+  <mat-radio-button value="outil" class="ml-3">Outils</mat-radio-button>
+</mat-radio-group>
 
-    <div matLine class="title">
-      {{ pub.titre }}
-    </div>
+<mat-divider class="my-3"></mat-divider>
 
-    <div matLine class="subtitle">
-      {{ pub.type }} | {{ pub.date | date:'yyyy-MM-dd HH:mm' }}
-    </div>
+<!-- PUBLICATIONS -->
+<div *ngIf="mode === 'publication'" class="items-container">
+  <mat-card *ngFor="let pub of publications" class="item-card">
+    <mat-card-content class="card-content">
+      <div class="item-text">
+        <div class="title">{{ pub.titre }}</div>
+        <div class="subtitle">
+          {{ pub.type }} | {{ pub.date | date:'yyyy-MM-dd HH:mm' }}
+        </div>
+      </div>
+      <div class="item-actions">
+        <button mat-raised-button color="primary"
+                *ngIf="!estAffectee(pub.id)"
+                (click)="affecterPublication(pub.id)">
+          <mat-icon>add</mat-icon> Affecter
+        </button>
+        <button mat-raised-button color="warn"
+                *ngIf="estAffectee(pub.id)"
+                (click)="supprimerPublication(pub.id)">
+          <mat-icon>delete</mat-icon> Supprimer
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+  <p *ngIf="!publications?.length">Aucune publication disponible</p>
+</div>
 
-    <!-- BOUTON AFFECTER -->
-    <button mat-raised-button
-            color="primary"
-            matListItemMeta
-            *ngIf="!estAffectee(pub.id)"
-            (click)="affecterPublication(pub.id)">
-      <mat-icon>add</mat-icon>
-      Affecter
-    </button>
-
-    <!-- BOUTON SUPPRIMER -->
-    <button mat-raised-button
-            color="warn"
-            matListItemMeta
-            *ngIf="estAffectee(pub.id)"
-            (click)="supprimerPublication(pub.id)">
-      <mat-icon>delete</mat-icon>
-      Supprimer
-    </button>
-
-  </mat-list-item>
-
-</mat-list>
+<!-- OUTILS -->
+<div *ngIf="mode === 'outil'" class="items-container">
+  <mat-card *ngFor="let outil of outils" class="item-card">
+    <mat-card-content class="card-content">
+      <div class="item-text">
+        <div class="title">Outil #{{ outil.id }}</div>
+        <div class="subtitle">
+          Source : {{ outil.source }}<br>
+          Date : {{ outil.date | date:'yyyy-MM-dd' }}
+        </div>
+      </div>
+      <div class="item-actions">
+        <button mat-raised-button color="primary"
+                *ngIf="!estOutilAffecte(outil.id)"
+                (click)="affecterOutil(outil.id)">
+          <mat-icon>add</mat-icon> Affecter
+        </button>
+        <button mat-raised-button color="warn"
+                *ngIf="estOutilAffecte(outil.id)"
+                (click)="supprimerOutil(outil.id)">
+          <mat-icon>delete</mat-icon> Supprimer
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+  <p *ngIf="!outils?.length">Aucun outil disponible</p>
+</div>

@@ -1,9 +1,34 @@
+.mode-selector {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.item-text {
+  display: flex;
+  flex-direction: column;
+}
+
 .title {
   font-weight: 600;
-  font-size: 16px;
 }
 
 .subtitle {
   font-size: 13px;
   color: gray;
+}
+
+.item-actions button {
+  min-width: 120px;
+}
+
+.my-3 {
+  margin: 15px 0;
 }
