@@ -3,9 +3,11 @@
 <mat-radio-group [(ngModel)]="mode" class="mode-selector">
   <mat-radio-button value="publication">Publications</mat-radio-button>
   <mat-radio-button value="outil" class="ml-3">Outils</mat-radio-button>
+  <mat-radio-button value="evenement" class="ml-3">Événements</mat-radio-button>
 </mat-radio-group>
 
 <mat-divider class="my-3"></mat-divider>
+
 
 <!-- PUBLICATIONS -->
 <div *ngIf="mode === 'publication'" class="items-container">
@@ -60,4 +62,41 @@
     </mat-card-content>
   </mat-card>
   <p *ngIf="!outils?.length">Aucun outil disponible</p>
+</div>
+
+<!-- EVENEMENTS -->
+<div *ngIf="mode === 'evenement'" class="items-container">
+
+  <mat-card *ngFor="let ev of evenements" class="item-card">
+    <mat-card-content class="card-content">
+
+      <div class="item-text">
+        <div class="title">{{ ev.titre }}</div>
+        <div class="subtitle">
+          📍 {{ ev.lieu }} <br>
+          📅 {{ ev.dateDebut | date:'yyyy-MM-dd' }} → {{ ev.dateFin | date:'yyyy-MM-dd' }}
+        </div>
+      </div>
+
+      <div class="item-actions">
+        <!-- AFFECTER -->
+        <button mat-raised-button color="primary"
+                *ngIf="!estEvenementAffecte(ev.id)"
+                (click)="affecterEvenement(ev.id)">
+          <mat-icon>add</mat-icon> Affecter
+        </button>
+
+        <!-- SUPPRIMER -->
+        <button mat-raised-button color="warn"
+                *ngIf="estEvenementAffecte(ev.id)"
+                (click)="supprimerEvenement(ev.id)">
+          <mat-icon>delete</mat-icon> Supprimer
+        </button>
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+
+  <p *ngIf="!evenements?.length">Aucun événement disponible</p>
+
 </div>

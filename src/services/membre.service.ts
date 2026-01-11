@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { Membre } from '../models/Membre';
 import { Publication } from 'src/models/Publication';
 import { Outil } from 'src/models/Outil';
+import { Evenement } from 'src/models/Evenement';
 
 @Injectable({
   providedIn: 'root'
@@ -73,6 +74,18 @@ export class MembreService {
 
   deleteOutilDeMembre(idMembre:number, idOutil:number): Observable <void> {
     return this.httpClient.delete<void>(`http://localhost:9000/MEMBERMS/membres/${idMembre}/outils/${idOutil}`)
+  }
+
+  affecterEvenement(idMembre:number, idEvenement:number): Observable <void> {
+    return this.httpClient.post<void>(`http://localhost:9000/MEMBERMS/membres/${idMembre}/evenements/${idEvenement}`,null)
+  }
+
+  findEvenementByMembre(idMembre:number): Observable <Evenement[]> {
+    return this.httpClient.get<Evenement[]>(`http://localhost:9000/MEMBERMS/membres/${idMembre}/evenements`)
+  }
+
+  deleteEvenementDeMembre(idMembre:number, idEvenement:number): Observable <void> {
+    return this.httpClient.delete<void>(`http://localhost:9000/MEMBERMS/membres/${idMembre}/evenements/${idEvenement}`)
   }
 
   

@@ -2,9 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Publication } from 'src/models/Publication';
 import { Outil } from 'src/models/Outil';
+import { Evenement } from 'src/models/Evenement';
 import { MembreService } from 'src/services/membre.service';
 import { PublicationService } from 'src/services/publication.service';
 import { OutilService } from 'src/services/outil.service';
+import { EvenementService } from 'src/services/evenement.service';
 
 @Component({
   selector: 'app-affecter-element',
@@ -17,9 +19,11 @@ export class AffecterElementComponent implements OnInit{
   publicationsAffecte !: Publication[]
   outils!: Outil[];
   outilsAffectes!: Outil[];
+  evenements!: Evenement[];
+  evenementsAffectes!: Evenement[];
   idMembre!: number;
-  mode: 'publication' | 'outil' = 'publication';  // radio 
-  constructor(private MS: MembreService, private PS: PublicationService, private OS:OutilService, private activatedRoute: ActivatedRoute){}
+  mode: 'publication' | 'outil' | 'evenement' = 'publication';  // radio 
+  constructor(private MS: MembreService, private PS: PublicationService, private OS:OutilService, private ES:EvenementService, private activatedRoute: ActivatedRoute){}
 
   ngOnInit(): void {
     this.idMembre = this.activatedRoute.snapshot.params['id'];
@@ -30,7 +34,9 @@ export class AffecterElementComponent implements OnInit{
     });
 
     this.chargerOutils();
+    this.chargerEvenements();
   }
+
 
   chargerPublicationsAffecte(){
     this.MS.findPublicationsByAuteur(this.idMembre).subscribe((res)=>{
@@ -85,6 +91,39 @@ export class AffecterElementComponent implements OnInit{
         this.outilsAffectes.filter(o => o.id !== idOutil);
     });
   }
+
+  chargerEvenements() {
+  this.ES.GetAllEvents().subscribe(res => {
+    this.evenements = res;
+    this.chargerEvenementsAffectes();
+  });
+}
+
+chargerEvenementsAffectes() {
+  this.MS.findEvenementByMembre(this.idMembre).subscribe(res => {
+    this.evenementsAffectes = res;
+  });
+}
+
+estEvenementAffecte(idEvenement: number): boolean {
+  return this.evenementsAffectes?.some(e => e.id === idEvenement);
+}
+
+affecterEvenement(idEvenement: number) {
+  this.MS.affecterEvenement(this.idMembre, idEvenement).subscribe(() => {
+    this.evenementsAffectes.push(
+      this.evenements.find(e => e.id === idEvenement)!
+    );
+  });
+}
+
+supprimerEvenement(idEvenement: number) {
+  this.MS.deleteEvenementDeMembre(this.idMembre, idEvenement).subscribe(() => {
+    this.evenementsAffectes =
+      this.evenementsAffectes.filter(e => e.id !== idEvenement);
+  });
+}
+
 
 
 
