@@ -9,6 +9,7 @@ import { OutilComponent } from './outil/outil.component';
 import { AffecterEncadrentDialogComponent } from './affecter-encadrent-dialog/affecter-encadrent-dialog.component';
 import { PublicationComponent } from './publication/publication.component';
 import { AffecterElementComponent } from './affecter-element/affecter-element.component';
+import { AuthGuard } from './guards/auth.guard';
 // l'ordre intervient il faut que ** soit en bas
 const routes: Routes = [
 
@@ -20,42 +21,42 @@ const routes: Routes = [
   {
     path: 'create', 
     pathMatch:'full',
-    component: MembreFormComponent
+    component: MembreFormComponent,canActivate: [AuthGuard]
   },
 
    {
     path: 'affecter-encadrent', 
     pathMatch:'full',
-    component: AffecterEncadrentDialogComponent
+    component: AffecterEncadrentDialogComponent,canActivate: [AuthGuard]
   },
 
   {
     path: 'member', 
-    component: MembreComponent
+    component: MembreComponent,canActivate: [AuthGuard]
   },
   {
     path: 'events', 
-    component: EvenementComponent
+    component: EvenementComponent,canActivate: [AuthGuard]
   },
   {
     path: 'dashboard', 
-    component: DashboardComponent
+    component: DashboardComponent,canActivate: [AuthGuard]
   },
   {
     path: 'tools', 
-    component: OutilComponent
+    component: OutilComponent,canActivate: [AuthGuard]
   },
   {
     path: 'publications', 
-    component: PublicationComponent
+    component: PublicationComponent,canActivate: [AuthGuard]
   },
   {
     path: ':id', // contenu dynamique bin les page front , men api rest n7ot $
-    component: MembreFormComponent
+    component: MembreFormComponent,canActivate: [AuthGuard]
   },
   {
     path: 'affecter-element/:id', // contenu dynamique bin les page front , men api rest n7ot $
-    component: AffecterElementComponent
+    component: AffecterElementComponent,canActivate: [AuthGuard]
   },
   {
     path: '**',
