@@ -49,8 +49,8 @@ export class MembreComponent implements OnInit {
   delete(id:number){
     //1) lancer la boite 
     let dialogRef = this.dialog.open(ConfirmDialogComponent, {
-      height: '200px',
-      width: '300px',
+      height: '250px',
+      width: '400px',
     });
     //2) attendre la res de user : on va utiliser le patron observable
     dialogRef.afterClosed().subscribe(result => {
@@ -69,8 +69,8 @@ export class MembreComponent implements OnInit {
   }
   affecterEncadrant(){
     let dialogRef = this.dialog.open(AffecterEncadrentDialogComponent, {
-      height: '300px',
-      width: '400px',
+      height: '400px',
+      width: '500px',
       // selectedEtudiantId,selectedEnseignantId
     });
     dialogRef.afterClosed().subscribe((res)=>{

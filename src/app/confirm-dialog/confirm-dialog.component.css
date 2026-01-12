@@ -1,0 +1,12 @@
+.dialog-content {
+  font-size: 14px;
+  color: #555;
+  padding-top: 8px;
+  min-width: 350px;
+}
+
+@media (max-width: 600px) {
+  .dialog-content {
+    min-width: 100%;
+  }
+}

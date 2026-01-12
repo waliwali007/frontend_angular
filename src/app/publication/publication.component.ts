@@ -70,8 +70,8 @@ export class PublicationComponent {
         delete(id:number){
           //1) lancer la boite 
           let dialogRef = this.dialog.open(ConfirmDialogComponent, {
-            height: '200px',
-            width: '300px',
+            height: '250px',
+            width: '400px',
           });
           //2) attendre la res de user : on va utiliser le patron observable
           dialogRef.afterClosed().subscribe(result => {

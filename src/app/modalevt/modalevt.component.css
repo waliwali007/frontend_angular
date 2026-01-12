@@ -1,0 +1,56 @@
+/* Contenu du dialog */
+mat-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  min-width: 400px;
+}
+
+/* Champs */
+mat-form-field {
+  width: 100%;
+}
+
+/* Champ date range */
+mat-date-range-input {
+  width: 100%;
+}
+
+/* Hint plus discret */
+mat-hint {
+  font-size: 12px;
+  color: #888;
+}
+
+/* Actions (boutons) */
+mat-dialog-actions {
+  padding: 16px 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #eee;
+}
+
+/* Boutons */
+mat-dialog-actions button {
+  min-width: 100px;
+}
+
+/* Bouton close */
+mat-dialog-actions button:first-child {
+  background-color: #f5f5f5;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  mat-dialog-content {
+    min-width: 100%;
+    padding: 16px;
+  }
+
+  mat-dialog-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

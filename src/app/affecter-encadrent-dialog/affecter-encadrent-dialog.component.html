@@ -1,30 +1,46 @@
 <h2 mat-dialog-title>Affecter un encadrant</h2>
-<mat-dialog-content>
-  <p>Cette action va ajouter un encadrant à l'étudiant</p>
-  
-  <div>
-    <label>Sélectionner un étudiant:</label>
-    <select [(ngModel)]="selectedEtudiantId" required>
-      <option [value]="null">Choisir un étudiant</option>
-      <option *ngFor="let etd of etudiants" [value]="etd.id">
-        {{etd.nom}} {{etd.prenom}}
-      </option>
-    </select>
-  </div>
-  
-  <div>
-    <label>Sélectionner un encadrant:</label>
-    <select [(ngModel)]="selectedEnseignantId" required>
-      <option [value]="null">Choisir un encadrant</option>
-      <option *ngFor="let ens of enseignants" [value]="ens.id">
-        {{ens.nom}} {{ens.prenom}}
-      </option>
-    </select>
-  </div>
+
+<mat-dialog-content class="dialog-content">
+
+  <p class="dialog-description">
+    Cette action permet d’affecter un encadrant à un étudiant.
+  </p>
+
+  <!-- Étudiant -->
+  <mat-form-field appearance="outline">
+    <mat-label>Étudiant</mat-label>
+    <mat-select [(ngModel)]="selectedEtudiantId" required>
+      <mat-option [value]="null" disabled>Choisir un étudiant</mat-option>
+      <mat-option *ngFor="let etd of etudiants" [value]="etd.id">
+        {{ etd.nom }} {{ etd.prenom }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Encadrant -->
+  <mat-form-field appearance="outline">
+    <mat-label>Encadrant</mat-label>
+    <mat-select [(ngModel)]="selectedEnseignantId" required>
+      <mat-option [value]="null" disabled>Choisir un encadrant</mat-option>
+      <mat-option *ngFor="let ens of enseignants" [value]="ens.id">
+        {{ ens.nom }} {{ ens.prenom }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
 </mat-dialog-content>
 
-<mat-dialog-actions>
-  <button matButton mat-dialog-close>Annuler</button>
-  <button  mat-raised-button color="primary"
-          [disabled]="!selectedEtudiantId || !selectedEnseignantId" matButton [mat-dialog-close]="{etudiantId: selectedEtudiantId, enseignantId: selectedEnseignantId}">Affecter</button>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Annuler</button>
+
+  <button
+    mat-raised-button
+    color="primary"
+    [disabled]="!selectedEtudiantId || !selectedEnseignantId"
+    [mat-dialog-close]="{
+      etudiantId: selectedEtudiantId,
+      enseignantId: selectedEnseignantId
+    }">
+    Affecter
+  </button>
 </mat-dialog-actions>

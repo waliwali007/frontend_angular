@@ -1,0 +1,22 @@
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 400px;
+}
+
+.dialog-description {
+  font-size: 14px;
+  color: #555;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .dialog-content {
+    min-width: 100%;
+  }
+}

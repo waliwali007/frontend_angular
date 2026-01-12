@@ -1,82 +1,101 @@
-<form [formGroup]="form" (ngSubmit)="sub()">
+<form [formGroup]="form" (ngSubmit)="sub()" class="member-form">
 
-  <mat-form-field appearance="fill" *ngIf="!isUpdateMode">
-    <mat-label>Type</mat-label>
+  <!-- Type (uniquement en création) -->
+  <mat-form-field appearance="outline" *ngIf="!isUpdateMode">
+    <mat-label>Type de membre</mat-label>
     <mat-select formControlName="type" (selectionChange)="onTypeChange()">
-      <mat-option value="etd">Etudiant</mat-option>
+      <mat-option value="etd">Étudiant</mat-option>
       <mat-option value="enc">Enseignant Chercheur</mat-option>
     </mat-select>
   </mat-form-field>
 
-  <mat-form-field appearance="fill">
-    <mat-label>CIN</mat-label>
-    <input matInput formControlName="cin">
+  <!-- Infos générales -->
+  <div class="form-section">
+    <mat-form-field appearance="outline">
+      <mat-label>CIN</mat-label>
+      <input matInput formControlName="cin">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nom</mat-label>
+      <input matInput formControlName="nom">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Prénom</mat-label>
+      <input matInput formControlName="prenom">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date de naissance</mat-label>
+      <input matInput type="date" formControlName="dateNaissance">
+    </mat-form-field>
+  </div>
+
+  <!-- Fichiers -->
+  <div class="form-section">
+    <mat-form-field appearance="outline">
+      <mat-label>Photo (URL)</mat-label>
+      <input matInput formControlName="photo">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>CV (URL)</mat-label>
+      <input matInput formControlName="cv">
+    </mat-form-field>
+  </div>
+
+  <!-- Enseignant -->
+  <div class="form-section" *ngIf="form.get('type')?.value === 'enc'">
+    <mat-form-field appearance="outline">
+      <mat-label>Grade</mat-label>
+      <input matInput formControlName="grade">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Établissement</mat-label>
+      <input matInput formControlName="etablissement">
+    </mat-form-field>
+  </div>
+
+  <!-- Étudiant -->
+  <div class="form-section" *ngIf="form.get('type')?.value === 'etd'">
+    <mat-form-field appearance="outline">
+      <mat-label>Diplôme</mat-label>
+      <input matInput formControlName="diplome">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date d’inscription</mat-label>
+      <input matInput type="date" formControlName="dateInscription">
+    </mat-form-field>
+  </div>
+
+  <!-- Encadrant (update uniquement) -->
+  <mat-form-field appearance="outline"
+                  *ngIf="form.get('type')?.value === 'etd' && isUpdateMode">
+    <mat-label>Encadrant</mat-label>
+    <mat-select formControlName="encadrantId">
+      <mat-option [value]="null">Aucun</mat-option>
+      <mat-option *ngIf="encadrantActuel" [value]="encadrantActuel.id">
+        {{ encadrantActuel.nom }} {{ encadrantActuel.prenom }}
+      </mat-option>
+    </mat-select>
   </mat-form-field>
 
-  <mat-form-field appearance="fill">
-    <mat-label>Nom</mat-label>
-    <input matInput formControlName="nom">
-  </mat-form-field>
-
-  <mat-form-field appearance="fill">
-    <mat-label>Prénom</mat-label>
-    <input matInput formControlName="prenom">
-  </mat-form-field>
-
-  <mat-form-field appearance="fill">
-    <mat-label>Email</mat-label>
-    <input matInput type="email" formControlName="email">
-  </mat-form-field>
-
-  <mat-form-field appearance="fill">
-    <mat-label>Date de naissance</mat-label>
-    <input matInput type="date" formControlName="dateNaissance">
-  </mat-form-field>
-
-  <mat-form-field appearance="fill">
-    <mat-label>Photo</mat-label>
-    <input matInput formControlName="photo">
-  </mat-form-field>
-
-  <mat-form-field appearance="fill">
-    <mat-label>CV</mat-label>
-    <input matInput formControlName="cv">
-  </mat-form-field>
-
-  <!-- Champs pour Enseignant Chercheur -->
-  <mat-form-field appearance="fill" *ngIf="form.get('type')?.value === 'enc'">
-    <mat-label>Grade</mat-label>
-    <input matInput formControlName="grade">
-  </mat-form-field>
-
-  <mat-form-field appearance="fill" *ngIf="form.get('type')?.value === 'enc'">
-    <mat-label>Etablissement</mat-label>
-    <input matInput formControlName="etablissement">
-  </mat-form-field>
-
-  <!-- Champs pour Etudiant -->
-  <mat-form-field appearance="fill" *ngIf="form.get('type')?.value === 'etd'">
-    <mat-label>Diplome</mat-label>
-    <input matInput formControlName="diplome">
-  </mat-form-field>
-
-  <mat-form-field appearance="fill" *ngIf="form.get('type')?.value === 'etd'">
-    <mat-label>Date Inscription</mat-label>
-    <input matInput type="date" formControlName="dateInscription">
-  </mat-form-field>
-
-<mat-form-field appearance="fill" *ngIf="form.get('type')?.value === 'etd' && isUpdateMode">
-  <mat-label>Encadrant</mat-label>
-  <mat-select formControlName="encadrantId">
-    <mat-option [value]="null">Aucun</mat-option>
-    <mat-option [value]="encadrantActuel?.id" *ngIf="encadrantActuel">
-      {{encadrantActuel.nom}} {{encadrantActuel.prenom}}
-    </mat-option>
-  </mat-select>
-</mat-form-field>
-
-  <button mat-raised-button color="primary" type="submit">
-    Enregistrer
-  </button>
+  <!-- Actions -->
+  <div class="form-actions">
+    <button mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="form.invalid">
+      Enregistrer
+    </button>
+  </div>
 
 </form>
