@@ -18,7 +18,7 @@ export class LoginComponent {
   login(){
     //appeler service
     this.as.signInWithEmailAndPassword(this.email,this.password).then(()=>{ //ken t3adet, nemchi l page membres
-      this.router.navigate(['/membres'])
+      this.router.navigate(['/member'])
     })
   }
 }

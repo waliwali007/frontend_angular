@@ -1,24 +1,22 @@
 .cards-container {
-  display: flex;
-  gap: 20px; /* espace entre les cards */
-  justify-content: center; /* centrer horizontalement */
-  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
 }
 
-mat-card {
-  width: 200px;
+.cards-container mat-card {
   text-align: center;
+  font-size: 18px;
+  padding: 15px;
 }
 
 .charts-container {
-  display: flex;
-  gap: 30px;     /* espace entre les charts */
-  justify-content: center;
-  align-items: center;
-  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
 }
 
-.chart-wrapper {
-  width: 400px;  /* taille du chart */
-  height: 400px;
+mat-card {
+  padding: 15px;
 }

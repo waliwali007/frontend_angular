@@ -1,41 +1,75 @@
+<!-- ===== KPI CARDS ===== -->
 <div class="cards-container">
-  <mat-card>
-      <mat-card-title>Membres</mat-card-title>
-      <mat-card-content>{{Nb_Membres}}</mat-card-content>
-  </mat-card>
-
-  <mat-card>
-      <mat-card-title>Evenements</mat-card-title>
-      <mat-card-content>{{Nb_Evenements}}</mat-card-content>
-  </mat-card>
-
-  <mat-card>
-      <mat-card-title>Outils</mat-card-title>
-      <mat-card-content>{{Nb_Outils}}</mat-card-content>
-  </mat-card>
-
-  <mat-card>
-      <mat-card-title>Publications</mat-card-title>
-      <mat-card-content>{{Nb_Publications}}</mat-card-content>
-  </mat-card>
+  <mat-card>Membres <strong>{{Nb_Membres}}</strong></mat-card>
+  <mat-card>Publications <strong>{{Nb_Publications}}</strong></mat-card>
+  <mat-card>Événements <strong>{{Nb_Evenements}}</strong></mat-card>
+  <mat-card>Outils <strong>{{Nb_Outils}}</strong></mat-card>
 </div>
 
+<!-- ===== CHARTS ===== -->
 <div class="charts-container">
-  <div class="chart-wrapper">
-    <canvas baseChart
-            [type]="'line'"
-            [datasets]="chartData"
-            [labels]="chartLabels"
-            [options]="chartOptions">
-    </canvas>
-  </div>
 
-  <div class="chart-wrapper">
+  <mat-card>
+    <h3>Répartition des membres</h3>
     <canvas baseChart
-            [type]="'pie'"
-            [datasets]="chartData"
-            [labels]="chartLabels"
-            [options]="chartOptions">
+      [type]="'pie'"
+      [datasets]="pieData"
+      [labels]="pieLabels"
+      [options]="pieOptions">
     </canvas>
-  </div>
+  </mat-card>
+
+  <mat-card>
+    <h3>Publications par type</h3>
+    <canvas baseChart
+      [type]="'bar'"
+      [datasets]="pubTypeData"
+      [labels]="pubTypeLabels">
+    </canvas>
+  </mat-card>
+
+  <mat-card>
+    <h3>Publications par année</h3>
+    <canvas baseChart
+      [type]="'line'"
+      [datasets]="pubYearData"
+      [labels]="pubYearLabels">
+    </canvas>
+  </mat-card>
+
+  <mat-card>
+    <h3>Étudiants par diplôme</h3>
+    <canvas baseChart
+      [type]="'bar'"
+      [datasets]="diplomeData"
+      [labels]="diplomeLabels">
+    </canvas>
+  </mat-card>
+
+  <mat-card>
+    <h3>Enseignants par établissement</h3>
+    <canvas baseChart
+      [type]="'bar'"
+      [datasets]="etabData"
+      [labels]="etabLabels">
+    </canvas>
+  </mat-card>
+
 </div>
+
+<!-- ===== TIMELINE ===== -->
+<mat-card>
+  <h3>Événements à venir</h3>
+  <ul>
+    <li *ngFor="let e of eventsFuture">
+      🟢 {{e.titre}} — {{e.dateDebut | date}}
+    </li>
+  </ul>
+
+  <h3>Événements passés</h3>
+  <ul>
+    <li *ngFor="let e of eventsPast">
+      ⚪ {{e.titre}} — {{e.dateDebut | date}}
+    </li>
+  </ul>
+</mat-card>

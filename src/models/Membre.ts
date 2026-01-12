@@ -10,8 +10,8 @@ export interface Membre{ //k n7ot classe lazemni nzid constructeur
     password: String,
     type: String,
     grade: String,
-    etablissement: String,
-    diplome: String,
+    etablissement: string,
+    diplome: string,
     dateInscription: Date,
     encadrant?: any,
 }

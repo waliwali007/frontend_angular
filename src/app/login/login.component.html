@@ -1,16 +1,36 @@
-<form (ngSubmit)="login()">
-  <mat-form-field appearance="fill">
+<form (ngSubmit)="login()" class="login-form">
+
+  <h2 class="login-title">Connexion</h2>
+
+  <mat-form-field appearance="outline">
     <mat-label>Email</mat-label>
-    <input matInput type="email" name="email" 
-    [(ngModel)]="email" required />
+    <input
+      matInput
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      required
+      email>
+    <mat-icon matSuffix>email</mat-icon>
   </mat-form-field>
-  <mat-form-field appearance="fill">
+
+  <mat-form-field appearance="outline">
     <mat-label>Mot de passe</mat-label>
-    <input matInput type="password" name="password"
-     [(ngModel)]="password" required />
+    <input
+      matInput
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      required>
+    <mat-icon matSuffix>lock</mat-icon>
   </mat-form-field>
-  <button mat-raised-button color="primary" 
-  type="submit" >
-    Connecter
+
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    class="login-button">
+    Se connecter
   </button>
+
 </form>
